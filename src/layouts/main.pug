@@ -1,0 +1,23 @@
+include ../data/index
+include ../mixins/index
+
+doctype html
+html(lang='en')
+  head
+    block meta
+      meta(charset='utf-8')
+      meta(name='viewport', content='width=device-width, initial-scale=1')
+      link(rel='icon', href='/src/assets/icons/favicon.svg', type='image/svg+xml')
+    block title
+      title= site.title
+    block styles
+      link(rel='stylesheet', href='/src/styles/main.scss')
+  body#top.l-page
+    //- Режим налагодження сітки: розкоментуйте наступний рядок (звірка з макетом)
+    //- .l-grid.l-grid--debug(aria-hidden='true')
+    a.skip-link(href='#main') Skip to content
+    include ../components/header
+    include ../components/menu
+    main#main
+      block content
+    block scripts

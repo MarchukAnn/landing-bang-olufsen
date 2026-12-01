@@ -1,0 +1,16 @@
+//- +category(category) - елемент списку категорій: два фото та підпис (дані: src/data/categories.pug)
+//-   Викликати всередині ul.categories__list
+mixin category(category)
+  li.category.categories__item
+    each image in category.images
+      .category__media
+        +picture(image.src, image.alt, {
+          widths: [260, 576, 996],
+          sizes:
+            '(max-width: 743px) calc((100vw - 60px) / 2), (max-width: 1259px) 288px, 498px',
+          width: 996,
+          height: 648,
+          cls: 'category__img',
+          pictureCls: 'category__picture',
+        })
+    h3.category__title= category.title

@@ -1,0 +1,15 @@
+//- +product-card(product) - картка товару (дані: src/data/products.pug)
+mixin product-card(product)
+  article.product-card
+    .product-card__media
+      +picture(product.image, product.alt, {
+        widths: [324, 648],
+        sizes: '(max-width: 743px) calc(100vw - 40px), (max-width: 1259px) 600px, 324px',
+        width: 648,
+        height: 648,
+        cls: 'product-card__img',
+        pictureCls: 'product-card__picture',
+      })
+    h3.product-card__title= product.name
+    p.product-card__text= product.text
+    p.product-card__price= product.price

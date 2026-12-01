@@ -1,0 +1,23 @@
+//- +field(options) - поле форми з підписом (підпис візуально прихований, placeholder = підпис)
+//-   options: { id, name, label, type ('text' | 'email' | 'textarea'), autocomplete, required }
+mixin field(options)
+  .field
+    label.field__label.is-visually-hidden(for=options.id)= options.label
+    if options.type === 'textarea'
+      textarea.field__control.field__control--textarea(
+        id=options.id,
+        name=options.name,
+        rows='5',
+        placeholder=options.label,
+        autocomplete=options.autocomplete,
+        required=options.required
+      )
+    else
+      input.field__control(
+        id=options.id,
+        type=options.type,
+        name=options.name,
+        placeholder=options.label,
+        autocomplete=options.autocomplete,
+        required=options.required
+      )
