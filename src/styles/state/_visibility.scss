@@ -1,0 +1,6 @@
+@use '../abstracts' as *;
+
+// Стан «візуально прихований» (доступний скрінрідерам): підписи полів форми
+.is-visually-hidden {
+  @include visually-hidden;
+}

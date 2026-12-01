@@ -1,0 +1,36 @@
+@use '../abstracts' as *;
+
+// Секція Contact us: форма ліворуч (6 колонок на desktop), контакти праворуч (колонки 8-12)
+.contact__title {
+  grid-column: 1 / -1;
+  margin-bottom: var(--space-title);
+}
+
+.contact__form {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: rem(16);
+
+  @include mq('desktop') {
+    grid-column: 1 / span 6;
+  }
+}
+
+.contact__submit {
+  margin-top: rem(16);
+}
+
+.contact__info {
+  grid-column: 1 / -1;
+  margin-top: rem(48);
+
+  @include mq('tablet') {
+    margin-top: rem(80);
+  }
+
+  @include mq('desktop') {
+    grid-column: 8 / -1;
+    grid-row: 2;
+    margin-top: 0;
+  }
+}

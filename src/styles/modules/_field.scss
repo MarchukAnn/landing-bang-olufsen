@@ -1,0 +1,44 @@
+@use '../abstracts' as *;
+
+// Поле форми: default / hover / focus-visible / заповнене (стан :user-invalid - у state/_form.scss)
+.field {
+  display: block;
+}
+
+.field__control {
+  display: block;
+  width: 100%;
+  height: rem(48);
+  padding: 0 rem(16);
+  border: 0;
+  border-radius: var(--radius);
+  background-color: var(--color-soft);
+  color: var(--color-ink);
+  font-size: rem(16);
+  line-height: 1.5;
+  transition: box-shadow var(--transition);
+
+  &::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+
+  &:hover {
+    box-shadow: inset 0 0 0 1px var(--color-border);
+  }
+
+  &:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: inset 0 0 0 2px var(--color-accent);
+  }
+
+  // заповнене поле: текст темний (placeholder - сірий)
+  &:not(:placeholder-shown) {
+    color: var(--color-ink);
+  }
+}
+
+.field__control--textarea {
+  height: rem(148);
+  padding-block: rem(12);
+}

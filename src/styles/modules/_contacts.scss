@@ -1,0 +1,28 @@
+@use '../abstracts' as *;
+
+// Блок контактів: підпис сірим + значення (tel: / mailto: / адреса)
+.contacts {
+  display: grid;
+  row-gap: rem(24);
+}
+
+.contacts__label {
+  color: var(--color-muted);
+  font-size: rem(16);
+  line-height: rem(20);
+}
+
+.contacts__value {
+  margin-top: rem(8);
+  font-size: rem(16);
+  line-height: 1.4;
+}
+
+.contacts__link {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+
+  &:hover {
+    text-decoration-line: underline;
+  }
+}

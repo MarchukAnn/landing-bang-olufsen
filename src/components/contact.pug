@@ -1,0 +1,46 @@
+section#contact.contact.l-section.l-section--padded
+  .l-grid
+    h2.title.contact__title Contact us
+    form.contact__form(action='#', method='post')
+      +field({
+        id: 'contact-name',
+        name: 'name',
+        label: 'Name',
+        type: 'text',
+        autocomplete: 'name',
+        required: true,
+      })
+      +field({
+        id: 'contact-email',
+        name: 'email',
+        label: 'Email',
+        type: 'email',
+        autocomplete: 'email',
+        required: true,
+      })
+      +field({
+        id: 'contact-message',
+        name: 'message',
+        label: 'Message',
+        type: 'textarea',
+        autocomplete: 'off',
+        required: true,
+      })
+      button.button.contact__submit(type='submit') Send
+    dl.contacts.contact__info
+      div
+        dt.contacts__label Phone
+        dd.contacts__value
+          a.contacts__link(href=site.phoneHref)= site.phone
+      div
+        dt.contacts__label Email
+        dd.contacts__value
+          a.contacts__link(href=site.emailHref)= site.email
+      div
+        dt.contacts__label Address
+        dd.contacts__value
+          address
+            each line, index in site.address
+              if index
+                br
+              = line
