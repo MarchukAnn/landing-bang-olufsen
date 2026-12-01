@@ -1,0 +1,18 @@
+extends ../layouts/main
+
+block append meta
+  meta(name='description', content=site.description)
+  meta(name='theme-color', content='#f9f9f9')
+
+block prepend styles
+  link(rel='preconnect', href='https://fonts.googleapis.com')
+  link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+  link(rel='stylesheet', href=site.fontsUrl)
+
+block content
+  include ../components/hero
+  include ../components/recommended
+  include ../components/categories
+  include ../components/banner
+  include ../components/about
+  include ../components/contact
