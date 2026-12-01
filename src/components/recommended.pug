@@ -1,0 +1,7 @@
+section#recommended.recommended.l-section.l-section--seam-bottom
+  .l-grid
+    h2.title.recommended__title Recommended
+    ul.recommended__list
+      each product in products
+        li.recommended__item
+          +product-card(product)

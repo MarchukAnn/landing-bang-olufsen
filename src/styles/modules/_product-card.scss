@@ -1,0 +1,45 @@
+@use '../abstracts' as *;
+
+// Картка товару: квадратне фото + назва + опис + ціна
+.product-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.product-card__media {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background-color: var(--color-soft);
+}
+
+.product-card__picture {
+  display: block;
+  height: 100%;
+}
+
+.product-card__img {
+  @include fill-image;
+}
+
+.product-card__title {
+  margin-top: rem(24);
+  font-size: rem(18);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.product-card__text {
+  margin-top: rem(8);
+  line-height: 1.4;
+}
+
+// Ціна притиснута донизу, щоб у рядку з трьох карток вона стояла на одному рівні
+.product-card__price {
+  margin-top: auto;
+  padding-top: rem(12);
+  font-size: rem(16);
+  font-weight: 700;
+  line-height: 1.4;
+}
