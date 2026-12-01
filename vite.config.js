@@ -4,10 +4,14 @@ import { defineConfig } from 'vite';
 import vituum from 'vituum';
 import pug from '@vituum/vite-plugin-pug';
 
-// 1) base '/landing-keepsake-vite/' потрібен лише для збірки й preview (GitHub Pages); у dev-режимі base = '/', інакше dev-сервер не відкриває сторінку
-// 2) Плагін bundle-picture-srcset: Vite не бачить зображень у srcset, які згенерував Pug, тому ми самі додаємо їх у dist/assets і підставляємо хешовані шляхи
+// Пояснення:
+// 1) base '/landing-bang-olufsen/' потрібен лише для збірки й preview (GitHub Pages);
+//    у dev-режимі base = '/', інакше dev-сервер не відкриває сторінку.
+// 2) Плагін bundle-picture-srcset: Vite не бачить зображень у srcset, які згенерував Pug,
+//    тому ми самі додаємо їх у dist/assets і підставляємо хешовані шляхи.
+//    Також перейменовуємо index.pug.html -> index.html.
 export default defineConfig(({ command, isPreview }) => {
-  const base = command === 'build' || isPreview ? '/landing-keepsake-vite/' : '/';
+  const base = command === 'build' || isPreview ? '/landing-bang-olufsen/' : '/';
 
   return {
     base,
