@@ -1,0 +1,22 @@
+//- Меню-оверлей без JS: відкривається через :target (#menu), закривається посиланням #top
+//- або переходом на секцію (target змінюється).
+#menu.menu(role='dialog', aria-modal='true', aria-label='Menu')
+  .menu__header.l-grid
+    a.menu__logo(href='#top')
+      img.menu__logo-img(
+        src='/src/assets/icons/logo.png',
+        alt='Bang & Olufsen',
+        width='456',
+        height='38'
+      )
+    a.menu__close(href='#top', aria-label='Close menu')
+      +icon('close')
+  .menu__body.l-grid
+    nav.menu__nav(aria-label='Main')
+      ul
+        each item in navItems
+          li
+            a.menu__link(href=item.href)= item.label
+    .menu__contacts
+      a.menu__phone(href=site.phoneHref)= site.phone
+      a.menu__call(href=site.phoneHref) Call to order

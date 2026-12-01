@@ -1,0 +1,106 @@
+@use '../abstracts' as *;
+
+// Меню-оверлей без JavaScript: відкривається через :target (див. state/_menu.scss).
+// У закритому стані visibility: hidden - елементи меню не потрапляють у Tab-порядок.
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow-y: auto;
+  background-color: var(--color-soft);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--transition),
+    visibility var(--transition);
+}
+
+.menu__header {
+  align-items: center;
+  min-height: var(--header-height);
+}
+
+.menu__logo {
+  grid-column: 1 / 2;
+  justify-self: start;
+
+  @include mq('tablet') {
+    grid-column: 1 / span 3;
+  }
+}
+
+.menu__logo-img {
+  width: rem(152);
+
+  @include mq('tablet') {
+    width: rem(228);
+  }
+}
+
+.menu__close {
+  grid-column: 2 / -1;
+  justify-self: end;
+  display: flex;
+  border-radius: 4px;
+
+  @include mq('tablet') {
+    grid-column: 4 / -1;
+  }
+}
+
+.menu__body {
+  padding-top: rem(16);
+  padding-bottom: rem(48);
+
+  @include mq('tablet') {
+    padding-top: rem(40);
+  }
+}
+
+.menu__nav {
+  grid-column: 1 / -1;
+}
+
+.menu__link {
+  display: inline-block;
+  font-size: rem(22);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: rem(54);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+
+  &:hover {
+    text-decoration-line: underline;
+  }
+}
+
+.menu__contacts {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: rem(24);
+}
+
+.menu__phone {
+  font-size: rem(16);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: rem(38);
+}
+
+.menu__call {
+  font-size: rem(16);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: rem(38);
+  text-decoration-line: underline;
+  text-transform: uppercase;
+  text-underline-offset: 4px;
+  transition: color var(--transition);
+
+  &:hover {
+    color: var(--color-accent);
+  }
+}

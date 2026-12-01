@@ -1,0 +1,11 @@
+// Відкрите меню: оверлей показується, коли він є :target (href="#menu").
+// Закриття - посилання на #top або перехід якорем на секцію (target змінюється).
+.menu:target {
+  opacity: 1;
+  visibility: visible;
+}
+
+// Поки меню відкрите, сторінка під ним не скролиться
+.l-page:has(.menu:target) {
+  overflow: hidden;
+}
