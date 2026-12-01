@@ -1,16 +1,27 @@
-// npm run images
 import { mkdir, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
 const SRC_DIR = 'src/assets/images-src';
 const OUT_DIR = 'src/assets/images';
-const WIDTHS = [400, 800];
+
+const SETS = {
+  hero: [800, 1600, 2400],
+  banner: [800, 1600, 2520],
+  rec: [324, 648],
+  cat: [260, 576, 996],
+};
+
 const FORMATS = [
   { ext: 'avif', format: 'avif', options: { quality: 50 } },
   { ext: 'webp', format: 'webp', options: { quality: 75 } },
   { ext: 'jpg', format: 'jpeg', options: { quality: 80, mozjpeg: true } },
 ];
+
+const widthsFor = (name) => {
+  const key = Object.keys(SETS).find((prefix) => name.startsWith(prefix));
+  return key ? SETS[key] : [400, 800];
+};
 
 await mkdir(OUT_DIR, { recursive: true });
 
@@ -22,8 +33,8 @@ for (const file of sources) {
   const input = path.join(SRC_DIR, file);
   totals.original += (await stat(input)).size;
 
-  for (const width of WIDTHS) {
-    const resized = sharp(input).resize({ width });
+  for (const width of widthsFor(name)) {
+    const resized = sharp(input).resize({ width, withoutEnlargement: true });
 
     for (const { ext, format, options } of FORMATS) {
       const output = path.join(OUT_DIR, `${name}-${width}.${ext}`);
