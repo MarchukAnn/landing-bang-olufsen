@@ -1,0 +1,112 @@
+// Дизайн-токени макета Bang & Olufsen.
+// Sass-змінні тут описують значення; у CSS вони потрапляють через theme/_custom-properties.scss.
+
+// ---- Шрифт -------------------------------------------------------------
+$font-family:
+  'Manrope',
+  system-ui,
+  -apple-system,
+  'Segoe UI',
+  roboto,
+  sans-serif;
+
+// ---- Кольори -----------------------------------------------------------
+// ink - текст, заголовки, hover кнопки; accent - помаранчевий акцент кнопок;
+// pressed - кнопка :active; soft - фон карток, полів, меню; cream - фон секції About;
+// border - рамка поля на hover; muted - placeholder і підписи (трохи темніший за макет
+// #7e7e83 заради контрасту 4.5:1); error - стан :user-invalid.
+$colors: (
+  'white': #fff,
+  'ink': #1b2129,
+  'accent': #f98820,
+  'pressed': #010810,
+  'soft': #f9f9f9,
+  'cream': #fcfaee,
+  'border': #dbdbdb,
+  'muted': #727277,
+  'error': #c62828,
+);
+
+// ---- Типографіка: "розмір висота-рядка" у px для кожного екрана -------
+$h1: (
+  'mobile': 36 36,
+  'tablet': 48 48,
+  'desktop': 56 56,
+);
+$h2: (
+  'mobile': 32 32,
+  'tablet': 40 40,
+  'desktop': 48 48,
+);
+
+// ---- Вертикальні відступи (px) ----------------------------------------
+$space-section: (
+  'mobile': 64,
+  'tablet': 120,
+  'desktop': 120,
+);
+
+// між секціями Recommended і Categories (кожна дає свою половину)
+$space-seam: (
+  'mobile': 48,
+  'tablet': 60,
+  'desktop': 60,
+);
+
+// під секцією Categories, перед банером
+$space-tail: (
+  'mobile': 96,
+  'tablet': 120,
+  'desktop': 120,
+);
+$space-about: (
+  'mobile': 48,
+  'tablet': 120,
+  'desktop': 120,
+);
+$space-title: (
+  'mobile': 48,
+  'tablet': 56,
+  'desktop': 56,
+);
+
+// ---- Висоти повноширинних блоків за макетом (px) -----------------------
+$hero-height: (
+  'mobile': 568,
+  'tablet': 993,
+  'desktop': 720,
+);
+$banner-height: (
+  'mobile': 200,
+  'tablet': 399,
+  'desktop': 460,
+);
+$header-height: (
+  'mobile': 72,
+  'tablet': 96,
+  'desktop': 96,
+);
+
+// ---- Модульна сітка (Table 1 + Grid/Info кадри) ------------------------
+$grid: (
+  'mobile': (
+    'columns': 2,
+    'gutter': 20px,
+    'margin': 20px,
+  ),
+  'tablet': (
+    'columns': 6,
+    'gutter': 24px,
+    'margin': 72px,
+  ),
+  'desktop': (
+    'columns': 12,
+    'gutter': 24px,
+    'margin': 120px,
+  ),
+);
+$grid-max-width: 1260px;
+
+// ---- Інше --------------------------------------------------------------
+$radius: 8px;
+$transition: 0.3s ease;

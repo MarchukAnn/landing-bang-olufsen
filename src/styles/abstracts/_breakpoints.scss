@@ -1,0 +1,18 @@
+@use 'sass:map';
+
+// Брейкпоінти = ширини макета: tablet 744, desktop 1260
+$breakpoints: (
+  'tablet': 744px,
+  'desktop': 1260px,
+);
+
+// Mobile first: лише min-width
+@mixin mq($bp) {
+  @if not map.has-key($breakpoints, $bp) {
+    @error 'Unknown breakpoint: #{$bp}';
+  }
+
+  @media (min-width: map.get($breakpoints, $bp)) {
+    @content;
+  }
+}

@@ -1,0 +1,51 @@
+@use 'sass:list';
+@use 'sass:map';
+@use '../abstracts' as *;
+
+// Записує набір токенів одного екрана (mobile / tablet / desktop) у custom properties
+@mixin screen-tokens($screen) {
+  $g: map.get($grid, $screen);
+
+  --grid-columns: #{map.get($g, 'columns')};
+  --grid-gutter: #{map.get($g, 'gutter')};
+  --grid-margin: #{map.get($g, 'margin')};
+  --fs-h1: #{rem(list.nth(map.get($h1, $screen), 1))};
+  --lh-h1: #{rem(list.nth(map.get($h1, $screen), 2))};
+  --fs-h2: #{rem(list.nth(map.get($h2, $screen), 1))};
+  --lh-h2: #{rem(list.nth(map.get($h2, $screen), 2))};
+  --space-section: #{rem(map.get($space-section, $screen))};
+  --space-seam: #{rem(map.get($space-seam, $screen))};
+  --space-tail: #{rem(map.get($space-tail, $screen))};
+  --space-about: #{rem(map.get($space-about, $screen))};
+  --space-title: #{rem(map.get($space-title, $screen))};
+  --header-height: #{rem(map.get($header-height, $screen))};
+  --hero-height: #{rem(map.get($hero-height, $screen))};
+  --banner-height: #{rem(map.get($banner-height, $screen))};
+}
+
+// Тема: усі токени як CSS custom properties. Значення змінюються за брейкпоінтами
+// тут, тому в модулях достатньо var(--...), без повторних media query.
+:root {
+  --font-main: #{$font-family};
+  --radius: #{$radius};
+  --transition: #{$transition};
+  --grid-max-width: #{$grid-max-width};
+
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+
+  @include screen-tokens('mobile');
+
+  --category-ratio: 1 / 1;
+
+  @include mq('tablet') {
+    @include screen-tokens('tablet');
+
+    --category-ratio: 996 / 648;
+  }
+
+  @include mq('desktop') {
+    @include screen-tokens('desktop');
+  }
+}
