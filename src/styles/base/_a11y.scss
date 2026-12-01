@@ -1,0 +1,13 @@
+@use '../abstracts' as *;
+
+// Плавний скрол до якорів - лише якщо користувач не просив менше анімацій
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+// Фокус для всіх інтерактивних елементів (у макеті його немає - свій, у стилі макета)
+:focus-visible {
+  @include focus-ring;
+}

@@ -1,0 +1,18 @@
+@use '../abstracts' as *;
+
+body {
+  min-width: 320px;
+  background-color: var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-main);
+  font-size: rem(16);
+  font-weight: 400;
+  line-height: 1.375;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+}
