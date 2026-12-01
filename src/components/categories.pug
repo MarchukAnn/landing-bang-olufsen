@@ -1,0 +1,10 @@
+section#categories.categories.l-section.l-section--seam-top.l-section--tail
+  .l-grid
+    h2.title.categories__title
+      | Sound. Vision.
+      br
+      | It’s your pick.
+    ul.categories__list
+      each category in categories
+        +category(category)
+    a.button.categories__more(href='#categories') View all

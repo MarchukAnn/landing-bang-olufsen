@@ -1,0 +1,35 @@
+@use '../abstracts' as *;
+
+// Секція Categories: заголовок, список категорій і кнопка View all
+.categories__title {
+  grid-column: 1 / -1;
+  margin-bottom: var(--space-title);
+}
+
+.categories__list {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: rem(40);
+
+  @include mq('tablet') {
+    row-gap: rem(56);
+  }
+}
+
+.categories__item {
+  grid-column: 1 / -1;
+}
+
+.categories__more {
+  grid-column: 1 / -1;
+  margin-top: rem(40);
+
+  @include mq('tablet') {
+    margin-top: rem(56);
+  }
+
+  @include mq('desktop') {
+    grid-column: span 4;
+  }
+}

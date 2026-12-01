@@ -1,0 +1,32 @@
+@use '../abstracts' as *;
+
+// Кнопка: default (помаранчева) / hover (темна) / pressed (:active)
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: rem(56);
+  padding: 0 rem(24);
+  border: 0;
+  border-radius: var(--radius);
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  font-size: rem(18);
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  transition: background-color var(--transition);
+
+  &:hover {
+    background-color: var(--color-ink);
+  }
+
+  &:active {
+    background-color: var(--color-pressed);
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--color-ink));
+  }
+}
