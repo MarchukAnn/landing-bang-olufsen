@@ -1,0 +1,17 @@
+@use '../abstracts' as *;
+
+// Повноширинний банер: фіксована висота за макетом, фото заповнює блок по центру
+.banner {
+  height: var(--banner-height);
+  overflow: hidden;
+  background-color: var(--color-soft);
+}
+
+.banner__picture {
+  display: block;
+  height: 100%;
+}
+
+.banner__img {
+  @include fill-image;
+}

@@ -1,0 +1,36 @@
+@use '../abstracts' as *;
+
+// Секція About: кремовий фон на всю ширину, текст у колонках сітки
+.about {
+  padding-block: var(--space-about);
+  background-color: var(--color-cream);
+}
+
+.about__inner {
+  align-items: start;
+  row-gap: rem(32);
+}
+
+.about__title {
+  grid-column: 1 / -1;
+
+  @include mq('tablet') {
+    grid-column: 1 / span 3;
+  }
+
+  @include mq('desktop') {
+    grid-column: 1 / span 6;
+  }
+}
+
+.about__text {
+  grid-column: 1 / -1;
+
+  @include mq('tablet') {
+    grid-column: 4 / -1;
+  }
+
+  @include mq('desktop') {
+    grid-column: 8 / -1;
+  }
+}
