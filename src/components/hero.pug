@@ -1,0 +1,16 @@
+section.hero
+  +picture('hero', 'Fabric-covered speaker on a marble stand next to a window', {
+    widths: [800, 1600, 2400],
+    sizes: '(max-width: 743px) 200vw, (max-width: 1259px) 218vw, 1260px',
+    width: 2400,
+    height: 1473,
+    lazy: false,
+    cls: 'hero__img',
+    pictureCls: 'hero__picture',
+  })
+  .hero__shade(aria-hidden='true')
+  .hero__content.l-grid
+    h1.hero__title
+      | Your senses.
+      br
+      | Set free.

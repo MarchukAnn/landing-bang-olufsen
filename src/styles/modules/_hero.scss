@@ -1,0 +1,42 @@
+@use '../abstracts' as *;
+
+// Hero на всю ширину: Image logic - desktop FILL WIDTH, mobile/tablet FILL HEIGHT,
+// у всіх випадках по центру (object-fit: cover + object-position).
+.hero {
+  position: relative;
+  height: var(--hero-height);
+  overflow: hidden;
+  background-color: var(--color-soft);
+}
+
+.hero__picture {
+  @include cover-parent;
+}
+
+.hero__img {
+  @include fill-image(50% 50%);
+}
+
+.hero__shade {
+  @include cover-parent;
+
+  background: linear-gradient(180deg, rgb(1 8 16 / 0%) 55%, rgb(1 8 16 / 55%) 100%);
+}
+
+.hero__content {
+  position: relative;
+  height: 100%;
+  align-content: end;
+  padding-bottom: rem(40);
+
+  @include mq('tablet') {
+    padding-bottom: rem(64);
+  }
+}
+
+.hero__title {
+  grid-column: 1 / -1;
+  color: var(--color-white);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+}
