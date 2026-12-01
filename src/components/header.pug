@@ -1,0 +1,16 @@
+header.header
+  .header__inner.l-grid
+    a.header__logo(href='#top')
+      img.header__logo-img(
+        src='/src/assets/icons/logo.png',
+        alt='Bang & Olufsen',
+        width='456',
+        height='38'
+      )
+    .header__actions
+      a.header__phone(href=site.phoneHref, aria-label=`Call us: ${site.phone}`)
+        span.header__phone-text= site.phone
+        +icon('phone').header__icon
+      a.header__burger(href='#menu', aria-label='Open menu')
+        +icon('burger').header__icon.header__icon--default
+        +icon('burger-hover').header__icon.header__icon--hover

@@ -1,0 +1,15 @@
+// Посилання «Перейти до змісту» - зʼявляється лише при фокусі з клавіатури
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 20;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background-color: var(--color-ink);
+  color: var(--color-white);
+
+  &:focus-visible {
+    top: 1rem;
+  }
+}

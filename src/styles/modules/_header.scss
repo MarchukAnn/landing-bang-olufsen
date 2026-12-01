@@ -1,0 +1,98 @@
+@use '../abstracts' as *;
+
+// Шапка лежить поверх hero (position: absolute). Колонки - з .l-grid.
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+}
+
+.header__inner {
+  align-items: center;
+  min-height: var(--header-height);
+}
+
+.header__logo {
+  grid-column: 1 / 2;
+  justify-self: start;
+
+  @include mq('tablet') {
+    grid-column: 1 / span 3;
+  }
+}
+
+.header__logo-img {
+  width: rem(152);
+
+  @include mq('tablet') {
+    width: rem(228);
+  }
+}
+
+.header__actions {
+  grid-column: 2 / -1;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: rem(16);
+
+  @include mq('tablet') {
+    grid-column: 4 / -1;
+    gap: rem(32);
+  }
+}
+
+.header__phone {
+  position: relative;
+  display: flex;
+  border-radius: 4px;
+}
+
+// Номер телефону зʼявляється ліворуч від іконки при hover / фокусі (кадр Header Hovers)
+.header__phone-text {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  margin-right: rem(8);
+  font-size: rem(14);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%);
+  transition:
+    opacity var(--transition),
+    visibility var(--transition);
+}
+
+.header__phone:hover .header__phone-text,
+.header__phone:focus-visible .header__phone-text {
+  opacity: 1;
+  visibility: visible;
+}
+
+.header__burger {
+  display: flex;
+  border-radius: 4px;
+}
+
+.header__icon {
+  flex-shrink: 0;
+}
+
+// Бургер: за замовчуванням три однакові лінії, на hover - варіант з короткою нижньою лінією
+.header__icon--hover {
+  display: none;
+}
+
+.header__burger:hover,
+.header__burger:focus-visible {
+  .header__icon--default {
+    display: none;
+  }
+
+  .header__icon--hover {
+    display: block;
+  }
+}
