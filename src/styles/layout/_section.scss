@@ -1,0 +1,24 @@
+// Вертикальний ритм між секціями. Відступ зверху - через токен --space-section,
+// модифікатори змінюють верхній / нижній відступ там, де макет цього вимагає.
+.l-section {
+  padding-top: var(--space-section);
+}
+
+// відступ знизу такий самий, як зверху (останній блок сторінки)
+.l-section--padded {
+  padding-bottom: var(--space-section);
+}
+
+// «шов» між двома секціями: кожна з них дає свою половину відступу
+.l-section--seam-top {
+  padding-top: var(--space-seam);
+}
+
+.l-section--seam-bottom {
+  padding-bottom: var(--space-seam);
+}
+
+// відступ під секцією перед повноширинним банером
+.l-section--tail {
+  padding-bottom: var(--space-tail);
+}
